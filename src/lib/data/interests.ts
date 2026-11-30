@@ -55,6 +55,7 @@ export type BentoAppearance = {
 
 export type BentoSettings = BentoAppearance & {
 	desktop: BentoLayout;
+	laptop?: BentoLayout;
 	tablet: BentoLayout;
 	mobile: BentoLayout;
 	gap: string;
@@ -80,12 +81,15 @@ export type InterestTile = Partial<BentoAppearance> & {
 	text?: BentoText;
 	/** A × B: A columns wide, B rows tall. Use any positive whole numbers. */
 	size: BentoSize;
+	/** Optional spans below 80rem of available grid width (smaller computer screens). */
+	laptopSize?: BentoSize;
 	/** Optional spans below 44rem of available grid width; defaults to one row. */
 	tabletSize?: BentoSize;
 	/** Optional spans below 28rem of available grid width; defaults to one row. */
 	mobileSize?: BentoSize;
 	/** Desktop placement. Smaller layouts flow automatically unless positioned separately. */
 	position?: BentoPosition;
+	laptopPosition?: BentoPosition;
 	tabletPosition?: BentoPosition;
 	mobilePosition?: BentoPosition;
 	align?: 'top' | 'center' | 'bottom';
@@ -98,6 +102,7 @@ export type InterestTile = Partial<BentoAppearance> & {
 // Customize the entire grid here. Spacing accepts CSS units (px, rem, clamp(), etc.).
 export const interestGrid: BentoSettings = {
 	desktop: { size: { width: 5, height: 3 }, rowHeight: 'square' },
+	laptop: { size: { width: 5, height: 4 }, rowHeight: 'square' },
 	tablet: { size: { width: 2, height: 0 }, rowHeight: '11rem' },
 	mobile: { size: { width: 1, height: 0 }, rowHeight: 'auto' },
 	gap: '1rem',
@@ -249,6 +254,8 @@ export const interests: InterestTile[] = [
 
 		size: { width: 4, height: 1 },
 		position: { column: 1, row: 3 },
+		laptopSize: { width: 5, height: 1 },
+		laptopPosition: { column: 1, row: 3 },
 		tabletSize: { width: 1, height: 1 },
 		grid: {
 			desktop: { size: { width: 3, height: 2 }, rowHeight: 'equal' }
@@ -316,41 +323,48 @@ export const interests: InterestTile[] = [
 			}
 		]
 	},
-	{
-		id: 'cooking',
+	// {
+	// 	id: 'cooking',
 
-		title: 'Cooking!',
+	// 	title: 'Cooking!',
 
-		size: { width: 1, height: 1 },
-		position: { column: 5, row: 3 },
-		tabletSize: { width: 2, height: 1 },
-		children: [
-			{
-				id: 'fried-rice',
-				title: 'Fried Rice!',
-				size: { width: 1, height: 1 },
-				image: {
-					src: '/bento-pics/fried_rice.jpg',
-					alt: 'Fried rice with vegetables and egg',
-					fit: 'cover',
-					position: 'center',
-					aspectRatio: '1 / 1'
-				},
-				text: { corner: 'bottom-left', placement: 'outside' }
-			},
-			{
-				id: 'congee',
-				title: 'Congee my beloved',
-				size: { width: 1, height: 1 },
-				image: {
-					src: '/bento-pics/congee.jpg',
-					alt: 'Congee with chicken and lettuce',
-					fit: 'cover',
-					position: 'center',
-					aspectRatio: '1 / 1'
-				},
-				text: { corner: 'bottom-left', placement: 'outside' }
-			}
-		]
-	}
+	// 	size: { width: 1, height: 1 },
+	// 	position: { column: 5, row: 3 },
+	// 	laptopSize: { width: 5, height: 1 },
+	// 	laptopPosition: { column: 1, row: 4 },
+	// 	tabletSize: { width: 2, height: 1 },
+	// 	grid: {
+	// 		desktop: { size: { width: 2, height: 1 }, rowHeight: 'auto' },
+	// 		tablet: { size: { width: 2, height: 1 }, rowHeight: 'auto' },
+	// 		mobile: { size: { width: 1, height: 0 }, rowHeight: 'auto' }
+	// 	},
+	// 	children: [
+	// 		{
+	// 			id: 'fried-rice',
+	// 			title: 'Fried Rice!',
+	// 			size: { width: 1, height: 1 },
+	// 			image: {
+	// 				src: '/bento-pics/fried_rice.jpg',
+	// 				alt: 'Fried rice with vegetables and egg',
+	// 				fit: 'cover',
+	// 				position: 'center',
+	// 				aspectRatio: '1 / 1'
+	// 			},
+	// 			text: { corner: 'bottom-left', placement: 'outside' }
+	// 		},
+	// 		{
+	// 			id: 'congee',
+	// 			title: 'Congee my beloved',
+	// 			size: { width: 1, height: 1 },
+	// 			image: {
+	// 				src: '/bento-pics/congee.jpg',
+	// 				alt: 'Congee with chicken and lettuce',
+	// 				fit: 'cover',
+	// 				position: 'center',
+	// 				aspectRatio: '1 / 1'
+	// 			},
+	// 			text: { corner: 'bottom-left', placement: 'outside' }
+	// 		}
+	// 	]
+	// }
 ];

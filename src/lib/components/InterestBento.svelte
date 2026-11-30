@@ -85,6 +85,12 @@
 		return [
 			spanStyle(item.size, settings.desktop, 'desktop', item.position),
 			spanStyle(
+				item.laptopSize ?? item.size,
+				settings.laptop ?? settings.desktop,
+				'laptop',
+				item.laptopPosition ?? item.position
+			),
+			spanStyle(
 				item.tabletSize ?? { width: item.size.width, height: 1 },
 				settings.tablet,
 				'tablet',
@@ -119,6 +125,7 @@
 		[
 			`--bento-gap: ${settings.gap};`,
 			layoutStyle(settings.desktop, 'desktop'),
+			layoutStyle(settings.laptop ?? settings.desktop, 'laptop'),
 			layoutStyle(settings.tablet, 'tablet'),
 			layoutStyle(settings.mobile, 'mobile')
 		].join(' ')
@@ -441,6 +448,19 @@
 		border-radius: var(--tile-radius);
 		font-size: 0.875rem;
 		line-height: 1.4;
+	}
+
+	@container interests (max-width: 80rem) {
+		.bento-grid {
+			--columns: var(--laptop-columns);
+			--template-rows: var(--laptop-template-rows);
+			--row-track: var(--laptop-row-track);
+		}
+
+		.bento-tile {
+			grid-column: var(--laptop-column) / span var(--laptop-width);
+			grid-row: var(--laptop-row) / span var(--laptop-height);
+		}
 	}
 
 	@container interests (max-width: 44rem) {

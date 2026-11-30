@@ -21,6 +21,7 @@ const dartThumbnail = '/thumbnails/DART.png';
 const infernalCycleThumbnail = '/thumbnails/InfernalCycle.png';
 const partySchoolThumbnail = '/thumbnails/PartySchool.png';
 const dimSumThumbnail = '/thumbnails/DimSumItUp.png';
+const sinnersThumbnail = '/thumbnails/Sinners.png';
 
 /**
  * @param {string[] | string | null | undefined} summaryPoints
@@ -258,6 +259,44 @@ const projectList = [
             `
 		},
 		actions: [{ label: 'Itch.Io Page', href: 'https://idioticicecube.itch.io/dim-sum-it-up' }]
+	},
+	{
+		id: 8,
+		slug: 'sinners-of-ephemeron',
+		name: 'Sinners of Ephemeron',
+		platforms: [windows],
+		image: sinnersThumbnail,
+		imageVerticalAlign: 'middle',
+		video: '',
+		gameEngine: null,
+		detailLines: [
+			'**Role:** Game Design Practicum Trainee',
+			'**Duration:** Jul 2026 – Aug 2026\\nGen.G Design Practicum (Seoul, South Korea)',
+			'**Team:** 6 Members\\nTeam Gen.G - Dangels (Horizontal Design Team)'
+		],
+		supportingIcons: [],
+		content: {
+			introductionTitle: 'Project Introduction',
+			introduction:
+				'A PC-first, first-person PvPvE extraction shooter concept and Game Design Document created during the Gen.G Game Design Practicum in Seoul, South Korea. Players form three-player squads in Ephemeron, wielding Seven Deadly Sins class items while balancing power against an escalating Corruption risk system.',
+			summaryTitle: 'Summary of Work',
+			summaryPoints: `
+                - **Served as the primary communicative glue** for a 6-person horizontal team, facilitating teamwork, mediating creative discussions, and building consensus to keep design decisions moving forward.
+                - **Populated the Game Design Document (GDD)** with the team's market research, synthesizing competitor benchmarks across ARC Raiders, Marathon, Escape from Tarkov, Hunt: Showdown 1896, Destiny 2, and Apex Legends to ground our design direction.
+                - **Aligned gameplay concepts with target audience preferences**, helping translate market insights into clear design pillars, target player profiles, and the core Seven Deadly Sins + Corruption risk-reward hook.
+                - **Pitched the unified game concept and design pillars** to live audiences and Gen.G C-suite executives, clearly communicating the team's creative vision.
+            `
+		},
+		actions: [
+			{
+				label: 'Presentation Slideshow',
+				href: 'https://canva.link/8sqh3j69u94o8eb'
+			},
+			{
+				label: 'Design Document',
+				href: '/Sinners_GDD.pdf'
+			}
+		]
 	}
 ];
 
