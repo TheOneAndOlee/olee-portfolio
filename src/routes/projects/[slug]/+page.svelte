@@ -378,7 +378,11 @@
 				{/if}
 
 				{#if actions.length}
-					<div class="flex w-full flex-wrap justify-center gap-3">
+					<div
+						class={actions.length > 1
+							? 'grid w-full grid-cols-2 gap-3'
+							: 'flex w-full flex-wrap justify-center gap-3'}
+					>
 						{#each actions as action (action.label)}
 							{#if action.href}
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
@@ -386,14 +390,18 @@
 									href={action.href}
 									target="_blank"
 									rel="external noreferrer"
-									class="action-link inline-flex min-h-11 items-center justify-center border px-5 py-2 text-base"
+									class={`action-link inline-flex min-h-11 items-center justify-center border text-center ${
+										actions.length > 1 ? 'px-3 py-2 text-sm leading-tight' : 'px-5 py-2 text-base'
+									}`}
 									style={actionButtonStyle}
 								>
 									{action.label}
 								</a>
 							{:else}
 								<span
-									class="inline-flex min-h-11 items-center justify-center border px-5 py-2 text-base opacity-70"
+									class={`inline-flex min-h-11 items-center justify-center border text-center opacity-70 ${
+										actions.length > 1 ? 'px-3 py-2 text-sm leading-tight' : 'px-5 py-2 text-base'
+									}`}
 									style={actionButtonStyle}
 								>
 									{action.label}
@@ -405,7 +413,7 @@
 			</aside>
 		</div>
 
-		<section class="mt-16 max-w-4xl sm:mt-20" data-reveal use:reveal>
+		<section class="mt-10 max-w-4xl sm:mt-12" data-reveal use:reveal>
 			<h2 class="project-section-title text-3xl leading-none sm:text-4xl">{summaryTitle}</h2>
 			{#if summaryPoints.length}
 				<ul class="timeline-list mt-8 space-y-5 text-base leading-relaxed sm:text-xl" use:timeline>
