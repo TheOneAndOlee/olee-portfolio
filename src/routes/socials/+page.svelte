@@ -12,6 +12,7 @@
 	const contacts: ContactItem[] = [
 		{ name: 'GitHub', icon: '/socials/github.png', link: 'https://github.com/TheOneAndOlee' },
 		{ name: 'LinkedIn', icon: '/socials/LinkedIn.png', link: 'https://linkedin.com/in/toao' },
+		{ name: 'Itch.io', icon: '/platforms/ItchioDark.svg', link: 'https://idioticicecube.itch.io' },
 		{ name: 'Email', icon: '/socials/email.png', link: 'mailto:toaodeveloper@gmail.com' }
 	];
 </script>
@@ -32,13 +33,9 @@
 		</h1>
 
 		<div class="w-full px-4 sm:px-8 md:px-12 lg:px-[15%] xl:px-[20%]">
-			<div class="flex flex-wrap justify-center gap-8 md:gap-10 lg:gap-12">
+			<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-6 xl:gap-8">
 				{#each contacts as contact, index (contact.name)}
-					<div
-						data-reveal
-						use:reveal={{ delay: index * 80 }}
-						class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-2rem)]"
-					>
+					<div data-reveal use:reveal={{ delay: index * 80 }}>
 						<ContactButton name={contact.name} icon={contact.icon} link={contact.link} />
 					</div>
 				{/each}
