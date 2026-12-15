@@ -22,6 +22,9 @@ const infernalCycleThumbnail = '/thumbnails/InfernalCycle.png';
 const partySchoolThumbnail = '/thumbnails/PartySchool.png';
 const dimSumThumbnail = '/thumbnails/DimSumItUp.png';
 const sinnersThumbnail = '/thumbnails/Sinners.png';
+const wizardsThumbnail = '/thumbnails/WizardsTower.png';
+const magicGardenThumbnail = '/thumbnails/MagicGarden.png';
+const sevenSeatsThumbnail = '/thumbnails/SevenSeats.png';
 
 /**
  * @param {string[] | string | null | undefined} summaryPoints
@@ -295,6 +298,137 @@ const projectList = [
 			{
 				label: 'Design Document',
 				href: '/Sinners_GDD.pdf'
+			}
+		]
+	},
+	{
+		id: 9,
+		slug: 'the-wizards-tower',
+		name: 'The Wizard\'s Tower',
+		platforms: [oculus],
+		image: wizardsThumbnail,
+		imageVerticalAlign: 'middle',
+		images: [
+			'/project-pics/WizardsTower1.png',
+			'/project-pics/WizardsTower2.png',
+			'/project-pics/WizardsTower3.png',
+			'/project-pics/WizardsTower4.png'
+		],
+		video: '',
+		gameEngine: { name: 'Unity', icon: unity },
+		detailLines: [
+			'**Role:** Programmer and Designer',
+			'**Duration:** September 2026',
+			'**Team:** 3 Members'
+		],
+		supportingIcons: [githubIcon, unity],
+		content: {
+			introductionTitle: 'Project Introduction',
+			introduction:
+				'A 3-room VR escape room game made in Unity. Players must find clues, solve riddles, and complete puzzles to escape the Wizard\'s Tower (and potentially save their sibling along the way).',
+			summaryTitle: 'Project Summary',
+			summaryPoints: `
+                - **Designed and Implemented** the first level of a VR escape room in Unity.
+                - **Programmed** game mechanics and XR interactables using Unity C#.
+				- **Utilized** audio assets and particle effects to create visual and auditory cues for players to solve puzzles.
+            `
+		},
+		actions: [
+			{
+				label: 'GitHub',
+				href: 'https://github.com/TheOneAndOlee/MP1B-Wizard-Tower'
+			},
+			{
+				label: 'Itch.io',
+				href: 'https://idioticicecube.itch.io/the-wizards-tower'
+			}
+		]
+	},
+	{
+		id: 10,
+		slug: 'magic-garden',
+		name: 'The Magic Garden',
+		platforms: [oculus],
+		image: magicGardenThumbnail,
+		imageVerticalAlign: 'middle',
+		images: [
+			'/project-pics/MagicGarden1.png',
+			'/project-pics/MagicGarden2.png',
+			'/project-pics/MagicGarden3.png',
+			'/project-pics/MagicGarden4.png'
+		],
+		video: '',
+		gameEngine: { name: 'Unity', icon: unity },
+		detailLines: [
+			'**Role:** Programmer and Designer',
+			'**Duration:** October 2026',
+			'**Team:** 4 Members'
+		],
+		supportingIcons: [githubIcon, unity],
+		content: {
+			introductionTitle: 'Project Introduction',
+			introduction:
+				'An VR simulation game made in Unity, where you grow seeds to help the world prosper, learn, research, and defend itself.',
+			summaryTitle: 'Project Summary',
+			summaryPoints: `
+                - **Designed and Implemented** a building placement system using Unity's XR Interaction Toolkit.
+                - **Designed and Implemented** a research system, allowing players to research new military buildings.
+                - **Designed and Implemented** a building health system, allowing players to repair buildings and see their health.
+				- **Utilized** particle systems to indicate when buildings are damaged.
+            `
+		},
+		actions: [
+			{
+				label: 'GitHub',
+				href: 'https://github.com/TheOneAndOlee/MP2---Magic-Garden-Sim'
+			},
+			{
+				label: 'Itch.io',
+				href: 'https://idioticicecube.itch.io/mp-2-the-magic-garden'
+			}
+		]
+	},
+	{
+		id: 11,
+		slug: 'seven-seats',
+		name: 'Seven Seats',
+		platforms: [oculus],
+		image: sevenSeatsThumbnail,
+		imageVerticalAlign: 'middle',
+		images: [
+			'/project-pics/SevenSeats1.png',
+			'/project-pics/SevenSeats2.png',
+			'/project-pics/SevenSeats3.png'
+		],
+		video: '',
+		gameEngine: { name: 'Unity', icon: unity },
+		detailLines: [
+			'**Role:** Programmer and Designer',
+			'**Duration:** November - December 2026',
+			'**Team:** 6 Members'
+		],
+		supportingIcons: [githubIcon, unity],
+		content: {
+			introductionTitle: 'Project Introduction',
+			introduction:
+				'An VR fishing/cooking game made in Unity. Become the best fisher-pirate-chef in the world, upgrade your ship, plunder locals, and sail the high seas!',				
+			summaryTitle: 'Project Summary',
+			summaryPoints: `
+                - **Implemented** a day-night cycle, enabling different teammate's gameplay mechanics during day and night.
+				- **Designed and implemented** a end of day menu, displaying stats like Stardew Valley and giving the player a nightly score.
+				- **Implemented and connected** an upgrade menu to the end of day menu and other teammate's gameplay mechanics, allowing players to upgrade their ship and fishing equipment. 
+				- **Designed and implemented** a settings menu, allowing players to set their height in VR, enable high constrast mode, set text size, and enable a simpler font.
+				- **Utilized** particle systems and audio cues to provide feedback to the player's inputs. 
+			`
+		},
+		actions: [
+			{
+				label: 'GitHub',
+				href: 'https://github.com/Happy-Duck/CS417_OpenProject'
+			},
+			{
+				label: 'Itch.io',
+				href: 'https://ryqshaw.itch.io/seven-seats'
 			}
 		]
 	}
