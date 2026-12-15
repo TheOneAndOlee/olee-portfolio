@@ -51,44 +51,80 @@
 		return url;
 	}
 
-	function getProjectVideos(input: unknown): string[] {
-		if (!input || typeof input !== 'object') {
-			return [];
+	type MediaSlide = {
+		type: 'video' | 'image';
+		src: string;
+		caption: string;
+	};
+
+	function getFirstNonEmptyString(values: unknown[]): string | null {
+		for (const value of values) {
+			if (typeof value === 'string' && value.trim() !== '') {
+				return value.trim();
+			}
 		}
 
-		const mediaRecord = input as Record<string, unknown>;
-
-		if (Array.isArray(mediaRecord.videos)) {
-			return mediaRecord.videos
-				.filter((v): v is string => typeof v === 'string' && v.trim() !== '')
-				.map((v) => v.trim());
-		}
-
-		const value = mediaRecord.video ?? mediaRecord.videoUrl ?? mediaRecord.videoLink ?? '';
-		if (typeof value === 'string' && value.trim() !== '') {
-			return [value.trim()];
-		}
-
-		return [];
+		return null;
 	}
 
-	function getProjectVideoCaptions(input: unknown): string[] {
+	function getMediaList(value: unknown, fallbackValues: unknown[]): string[] {
+		if (Array.isArray(value)) {
+			return value
+				.filter((entry): entry is string => typeof entry === 'string' && entry.trim() !== '')
+				.map((entry) => entry.trim());
+		}
+
+		const fallback = getFirstNonEmptyString(fallbackValues);
+		return fallback ? [fallback] : [];
+	}
+
+	function getMediaCaptionList(value: unknown, fallbackValues: unknown[]): string[] {
+		if (Array.isArray(value)) {
+			return value.map((entry) => (typeof entry === 'string' ? entry.trim() : ''));
+		}
+
+		const fallback = getFirstNonEmptyString(fallbackValues);
+		return fallback ? [fallback] : [];
+	}
+
+	function getProjectMediaSlides(input: unknown): MediaSlide[] {
 		if (!input || typeof input !== 'object') {
 			return [];
 		}
 
 		const mediaRecord = input as Record<string, unknown>;
+		const videos = getMediaList(mediaRecord.videos, [
+			mediaRecord.video,
+			mediaRecord.videoUrl,
+			mediaRecord.videoLink
+		]);
+		const videoCaptions = getMediaCaptionList(mediaRecord.videoCaptions, [
+			mediaRecord.videoCaption,
+			mediaRecord.caption
+		]);
+		const images = getMediaList(mediaRecord.images ?? mediaRecord.displayImages, [
+			mediaRecord.displayImage
+		]);
+		const imageCaptions = getMediaCaptionList(
+			mediaRecord.imageCaptions ?? mediaRecord.displayImageCaptions,
+			[mediaRecord.imageCaption, mediaRecord.displayImageCaption]
+		);
 
-		if (Array.isArray(mediaRecord.videoCaptions)) {
-			return mediaRecord.videoCaptions.map((c) => (typeof c === 'string' ? c.trim() : ''));
-		}
+		const toSlides = (
+			items: string[],
+			captions: string[],
+			type: MediaSlide['type']
+		): MediaSlide[] =>
+			items.map((src, index) => ({
+				type,
+				src,
+				caption: captions[index] || (items.length <= 1 ? (captions[0] ?? '') : '')
+			}));
 
-		const value = mediaRecord.videoCaption ?? mediaRecord.caption ?? '';
-		if (typeof value === 'string' && value.trim() !== '') {
-			return [value.trim()];
-		}
-
-		return [];
+		return [
+			...toSlides(videos, videoCaptions, 'video'),
+			...toSlides(images, imageCaptions, 'image')
+		];
 	}
 
 	function getProjectActions(input: unknown): ProjectAction[] {
@@ -172,27 +208,32 @@
 	let { data }: { data: PageData } = $props();
 
 	const project = $derived(data.project);
-	const videos = $derived(getProjectVideos(project));
-	const captions = $derived(getProjectVideoCaptions(project));
+	const mediaSlides = $derived(getProjectMediaSlides(project));
 
-	let currentVideoIndex = $state(0);
+	let currentMediaIndex = $state(0);
 
 	$effect(() => {
-		// Reset video index when project changes
+		// Reset media index when project changes
 		if (project.slug) {
-			currentVideoIndex = 0;
+			currentMediaIndex = 0;
 		}
 	});
 
-	const clampedVideoIndex = $derived(
-		Math.max(0, Math.min(currentVideoIndex, Math.max(0, videos.length - 1)))
+	const clampedMediaIndex = $derived(
+		Math.max(0, Math.min(currentMediaIndex, Math.max(0, mediaSlides.length - 1)))
 	);
-	const videoUrl = $derived(videos[clampedVideoIndex] || '');
-	const currentCaption = $derived(
-		captions[clampedVideoIndex] || (videos.length <= 1 ? captions[0] : '')
+	const currentSlide = $derived(mediaSlides[clampedMediaIndex] ?? null);
+	const isPortraitImage = $derived(
+		(!currentSlide || (mediaSlides.length === 1 && currentSlide.type === 'image')) &&
+			project.detailImageOrientation === 'portrait'
 	);
-	const isDirectVideoFile = $derived(/\.(mp4|webm|ogg|mov)([?#].*)?$/i.test(videoUrl));
-	const embedVideoUrl = $derived(toEmbedVideoUrl(videoUrl));
+	const currentCaption = $derived(currentSlide?.caption ?? '');
+	const isDirectVideoFile = $derived(
+		currentSlide?.type === 'video' && /\.(mp4|webm|ogg|mov)([?#].*)?$/i.test(currentSlide.src)
+	);
+	const embedVideoUrl = $derived(
+		currentSlide?.type === 'video' ? toEmbedVideoUrl(currentSlide.src) : ''
+	);
 	const introTitle = $derived(project.content?.introductionTitle ?? 'Project Introduction');
 	const introText = $derived(project.content?.introduction ?? 'Project details coming soon.');
 	const summaryTitle = $derived(project.content?.summaryTitle ?? 'Summary of Work');
@@ -264,17 +305,17 @@
 			<div class="flex min-w-0 flex-col gap-3">
 				<div
 					class="relative w-full overflow-hidden border-2 bg-neutral-200"
-					class:portrait-media-frame={!videoUrl && project.detailImageOrientation === 'portrait'}
+					class:portrait-media-frame={isPortraitImage}
 					style={accentBorderStyle}
 				>
-					{#key videoUrl}
+					{#key currentSlide ? `${currentSlide.type}:${currentSlide.src}:${clampedMediaIndex}` : project.image}
 						<div class="media-content">
-							{#if videoUrl}
+							{#if currentSlide?.type === 'video'}
 								<div class="relative aspect-video w-full bg-black">
 									{#if isDirectVideoFile}
 										<!-- svelte-ignore a11y_media_has_caption -->
 										<video
-											src={videoUrl}
+											src={currentSlide.src}
 											controls
 											playsinline
 											preload="metadata"
@@ -293,6 +334,16 @@
 										></iframe>
 									{/if}
 								</div>
+							{:else if currentSlide?.type === 'image'}
+								<img
+									src={currentSlide.src}
+									alt={mediaSlides.length > 1
+										? `${project.name} display image ${clampedMediaIndex + 1} of ${mediaSlides.length}`
+										: project.name}
+									class="block h-auto w-full"
+									class:portrait-project-image={mediaSlides.length === 1 &&
+										project.detailImageOrientation === 'portrait'}
+								/>
 							{:else if project.image}
 								<img
 									src={project.image}
@@ -311,26 +362,27 @@
 					{/key}
 				</div>
 
-				{#if videos.length > 1}
+				{#if mediaSlides.length > 1}
 					<div class="flex items-center justify-between gap-3">
 						<button
 							type="button"
 							class="carousel-nav-button flex items-center gap-1 py-1 text-sm font-medium"
 							onclick={() =>
-								(currentVideoIndex = (clampedVideoIndex - 1 + videos.length) % videos.length)}
-							aria-label="Previous video"
+								(currentMediaIndex =
+									(clampedMediaIndex - 1 + mediaSlides.length) % mediaSlides.length)}
+							aria-label="Previous slide"
 						>
 							<!-- <span aria-hidden="true">←</span> -->
 							<span>Previous</span>
 						</button>
 						<span class="text-xs tracking-widest uppercase opacity-65">
-							{clampedVideoIndex + 1} / {videos.length}
+							{clampedMediaIndex + 1} / {mediaSlides.length}
 						</span>
 						<button
 							type="button"
 							class="carousel-nav-button flex items-center gap-1 py-1 text-sm font-medium"
-							onclick={() => (currentVideoIndex = (clampedVideoIndex + 1) % videos.length)}
-							aria-label="Next video"
+							onclick={() => (currentMediaIndex = (clampedMediaIndex + 1) % mediaSlides.length)}
+							aria-label="Next slide"
 						>
 							<span>Next</span>
 							<!-- <span aria-hidden="true">→</span> -->
