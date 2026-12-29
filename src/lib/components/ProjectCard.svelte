@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import type { Pathname } from '$app/types';
 	import { colors } from '$lib/data/colors';
-	import type { GameEngine, ImageVerticalAlign } from '$lib/types';
+	import type { GameEngine, ImageVerticalAlign, ProjectCategory } from '$lib/types';
 
 	interface Props {
 		name?: string;
@@ -11,6 +11,10 @@
 		platforms?: string[];
 		gameEngine?: GameEngine | null;
 		imageVerticalAlign?: ImageVerticalAlign | string;
+		categories?: ProjectCategory[];
+		year?: number;
+		scope?: string;
+		featured?: boolean;
 	}
 
 	let {
@@ -19,7 +23,11 @@
 		image = '',
 		platforms = [],
 		gameEngine = null,
-		imageVerticalAlign = 'middle'
+		imageVerticalAlign = 'middle',
+		categories = [],
+		year,
+		scope,
+		featured = false
 	}: Props = $props();
 
 	const CONTAINER_ASPECT_RATIO = 16 / 9;
@@ -76,15 +84,15 @@
 	}
 </script>
 
-<div class="project-card flex w-full flex-col items-start gap-3">
-	<div class="flex w-full items-center justify-between">
-		<a href={resolve(link as Pathname)} class="project-title text-xl">
-			<span>{name}</span>
+<div class="project-card flex h-full w-full flex-col items-start gap-3">
+	<div class="flex w-full items-center justify-between gap-2">
+		<a href={resolve(link as Pathname)} class="project-title min-w-0 text-xl">
+			<span class="truncate">{name}</span>
 		</a>
 		{#if platforms && platforms.length > 0}
-			<div class="flex items-center gap-2">
+			<div class="flex shrink-0 items-center gap-2">
 				{#each platforms as platform (platform)}
-					<img src={platform} alt="platform" class="invertible-image h-7 w-7 object-contain" />
+					<img src={platform} alt="platform" class="invertible-image h-6 w-6 object-contain" />
 				{/each}
 			</div>
 		{/if}
@@ -115,7 +123,7 @@
 					src={gameEngine.icon}
 					alt={gameEngine.name}
 					title={gameEngine.name}
-					class="h-12 w-auto object-contain"
+					class="h-10 w-auto object-contain"
 				/>
 			</div>
 		{:else if gameEngine?.name}
@@ -127,9 +135,34 @@
 			</div>
 		{/if}
 	</a>
+
+	{#if categories.length > 0 || year || scope || featured}
+		<div class="flex w-full flex-wrap items-center justify-between gap-2 text-xs">
+			<div class="flex flex-wrap items-center gap-1.5">
+				{#if featured}
+					<span class="featured-tag border px-2 py-0.5 leading-tight font-medium">Featured</span>
+				{/if}
+				{#each categories as category (category)}
+					<span class="category-tag border px-2 py-0.5 leading-tight">{category}</span>
+				{/each}
+			</div>
+			{#if year || scope}
+				<span class="meta-text opacity-75">
+					{#if scope && year}
+						{scope} · {year}
+					{:else if year}
+						{year}
+					{:else}
+						{scope}
+					{/if}
+				</span>
+			{/if}
+		</div>
+	{/if}
+
 	<a
 		href={resolve(link as Pathname)}
-		class="more-link self-center border px-8 py-1 text-sm"
+		class="more-link mt-auto self-center border px-8 py-1 text-sm"
 		style={moreButtonStyle}
 	>
 		View project
@@ -141,6 +174,22 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
+	}
+
+	.category-tag {
+		border-color: color-mix(in srgb, var(--color-text) 28%, transparent);
+		background-color: transparent;
+		color: var(--color-text);
+	}
+
+	.featured-tag {
+		border-color: var(--color-accent);
+		background-color: var(--color-accent);
+		color: #1c1e1e;
+	}
+
+	.meta-text {
+		white-space: nowrap;
 	}
 
 	.project-media {
