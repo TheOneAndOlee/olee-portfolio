@@ -1,5 +1,17 @@
 export type ImageVerticalAlign = 'top' | 'middle' | 'bottom';
 export type DetailImageOrientation = 'landscape' | 'portrait';
+export type ProjectVisibility = 'public' | 'pending';
+
+export const PROJECT_CATEGORIES = [
+	'Game Dev',
+	'VR',
+	'Mobile',
+	'Software',
+	'Design',
+	'Game Jam'
+] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export interface GameEngine {
 	name: string;
@@ -22,6 +34,12 @@ export interface ProjectData {
 	id: number;
 	slug: string;
 	name: string;
+	categories: ProjectCategory[];
+	featuredRank?: number;
+	year?: number;
+	scope?: string;
+	tagline?: string;
+	visibility?: ProjectVisibility;
 	platforms: string[];
 	image: string;
 	imageVerticalAlign?: ImageVerticalAlign;
@@ -44,6 +62,12 @@ export interface Project {
 	id: number;
 	slug: string;
 	name: string;
+	categories: ProjectCategory[];
+	featuredRank?: number;
+	year?: number;
+	scope?: string;
+	tagline?: string;
+	visibility: ProjectVisibility;
 	platforms: string[];
 	image: string;
 	imageVerticalAlign?: ImageVerticalAlign;

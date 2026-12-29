@@ -13,6 +13,7 @@ const jira = '/tools/Jira.png';
 const slack = '/tools/Slack.svg';
 const diversion = '/tools/Diversion.png';
 const visualStudio = '/tools/VisualStudio.png';
+const antigravity = '/tools/Antigravity.svg';
 
 const fishFracasThumbnail = '/thumbnails/FishFracas.png';
 const facThumbnail = '/thumbnails/FACMockup.svg';
@@ -25,6 +26,7 @@ const sinnersThumbnail = '/thumbnails/Sinners.png';
 const wizardsThumbnail = '/thumbnails/WizardsTower.png';
 const magicGardenThumbnail = '/thumbnails/MagicGarden.png';
 const sevenSeatsThumbnail = '/thumbnails/SevenSeats.png';
+const tempoThumbnail = '/thumbnails/Tempo.png';
 
 /**
  * @param {string[] | string | null | undefined} summaryPoints
@@ -53,6 +55,13 @@ const projectList = [
 		id: 1,
 		slug: 'vrrocketry',
 		name: 'VRRocketry',
+		categories: ['VR', 'Software'],
+		// Temporary 4th featured slot until VRChae is ready to publish.
+		featuredRank: 1,
+		year: 2025,
+		scope: 'Sponsored VR',
+		tagline: 'Educational VR rocketry simulation with OpenFOAM airflow visualization.',
+		visibility: 'public',
 		platforms: [oculus],
 		image: vrrThumbnail,
 		imageVerticalAlign: 'middle',
@@ -87,6 +96,12 @@ const projectList = [
 		id: 2,
 		slug: 'dart',
 		name: 'DART',
+		categories: ['Mobile', 'Game Dev'],
+		featuredRank: 3,
+		year: 2025,
+		scope: 'Shipped Mobile',
+		tagline: 'Mobile game teaching elderly players to spot real-world scams.',
+		visibility: 'public',
 		platforms: [android, ios],
 		image: dartThumbnail,
 		imageVerticalAlign: 'middle',
@@ -117,6 +132,12 @@ const projectList = [
 		id: 3,
 		slug: 'fac',
 		name: 'Find and Connect',
+		categories: ['Mobile', 'Software'],
+		featuredRank: 2,
+		year: 2025,
+		scope: 'Internship',
+		tagline: 'Android networking app with MongoDB logging and encounter detection.',
+		visibility: 'public',
 		platforms: [android],
 		image: facThumbnail,
 		imageVerticalAlign: 'top',
@@ -148,6 +169,11 @@ const projectList = [
 		id: 4,
 		slug: 'infernal-cycle',
 		name: 'Infernal Cycle',
+		categories: ['Game Dev'],
+		year: 2025,
+		scope: 'Coursework',
+		tagline: '2D action-adventure prototype engineered from the ground up in Unity.',
+		visibility: 'public',
 		platforms: [windows],
 		image: infernalCycleThumbnail,
 		imageVerticalAlign: 'middle',
@@ -182,6 +208,11 @@ const projectList = [
 		id: 5,
 		slug: 'party-school',
 		name: 'Party School',
+		categories: ['Game Dev'],
+		year: 2026,
+		scope: 'Coursework',
+		tagline: 'Multiplayer prop-hunt prototype using UE5 and Steam lobbies.',
+		visibility: 'public',
 		platforms: [windows],
 		image: partySchoolThumbnail,
 		imageVerticalAlign: 'middle',
@@ -210,6 +241,11 @@ const projectList = [
 		id: 6,
 		slug: 'fish-fracas',
 		name: 'Fish Fracas',
+		categories: ['Game Dev', 'Game Jam'],
+		year: 2025,
+		scope: 'Game Jam',
+		tagline: '48-hour 2D platform fighter where opponents are tied together.',
+		visibility: 'public',
 		platforms: [itchio, windows],
 		image: fishFracasThumbnail,
 		imageVerticalAlign: 'middle',
@@ -241,6 +277,11 @@ const projectList = [
 		id: 7,
 		slug: 'dim-sum',
 		name: 'Dim Sum It Up!',
+		categories: ['Game Dev', 'Game Jam'],
+		year: 2026,
+		scope: 'Game Jam',
+		tagline: 'Solo 48-hour Godot game about maximizing your dim sum score.',
+		visibility: 'public',
 		platforms: [itchio, windows],
 		image: dimSumThumbnail,
 		imageVerticalAlign: 'middle',
@@ -267,6 +308,11 @@ const projectList = [
 		id: 8,
 		slug: 'sinners-of-ephemeron',
 		name: 'Sinners of Ephemeron',
+		categories: ['Design'],
+		year: 2026,
+		scope: 'Practicum',
+		tagline: 'PvPvE extraction shooter concept and GDD pitched at Gen.G.',
+		visibility: 'public',
 		platforms: [windows],
 		image: sinnersThumbnail,
 		imageVerticalAlign: 'middle',
@@ -304,7 +350,12 @@ const projectList = [
 	{
 		id: 9,
 		slug: 'the-wizards-tower',
-		name: 'The Wizard\'s Tower',
+		name: "The Wizard's Tower",
+		categories: ['VR', 'Game Dev'],
+		year: 2026,
+		scope: 'Coursework',
+		tagline: '3-room VR escape room built with Unity XR Interactables.',
+		visibility: 'public',
 		platforms: [oculus],
 		image: wizardsThumbnail,
 		imageVerticalAlign: 'middle',
@@ -325,7 +376,7 @@ const projectList = [
 		content: {
 			introductionTitle: 'Project Introduction',
 			introduction:
-				'A 3-room VR escape room game made in Unity. Players must find clues, solve riddles, and complete puzzles to escape the Wizard\'s Tower (and potentially save their sibling along the way).',
+				"A 3-room VR escape room game made in Unity. Players must find clues, solve riddles, and complete puzzles to escape the Wizard's Tower (and potentially save their sibling along the way).",
 			summaryTitle: 'Project Summary',
 			summaryPoints: `
                 - **Designed and Implemented** the first level of a VR escape room in Unity.
@@ -348,6 +399,11 @@ const projectList = [
 		id: 10,
 		slug: 'magic-garden',
 		name: 'The Magic Garden',
+		categories: ['VR', 'Game Dev'],
+		year: 2026,
+		scope: 'Coursework',
+		tagline: 'VR simulation featuring building placement, research, and repair systems.',
+		visibility: 'public',
 		platforms: [oculus],
 		image: magicGardenThumbnail,
 		imageVerticalAlign: 'middle',
@@ -392,6 +448,12 @@ const projectList = [
 		id: 11,
 		slug: 'seven-seats',
 		name: 'Seven Seats',
+		categories: ['VR', 'Game Dev'],
+		featuredRank: 4,
+		year: 2026,
+		scope: 'Coursework',
+		tagline: 'VR fishing and cooking adventure with day-night loop and ship upgrades.',
+		visibility: 'public',
 		platforms: [oculus],
 		image: sevenSeatsThumbnail,
 		imageVerticalAlign: 'middle',
@@ -411,7 +473,7 @@ const projectList = [
 		content: {
 			introductionTitle: 'Project Introduction',
 			introduction:
-				'An VR fishing/cooking game made in Unity. Become the best fisher-pirate-chef in the world, upgrade your ship, plunder locals, and sail the high seas!',				
+				'An VR fishing/cooking game made in Unity. Become the best fisher-pirate-chef in the world, upgrade your ship, plunder locals, and sail the high seas!',
 			summaryTitle: 'Project Summary',
 			summaryPoints: `
                 - **Implemented** a day-night cycle, enabling different teammate's gameplay mechanics during day and night.
@@ -431,12 +493,70 @@ const projectList = [
 				href: 'https://ryqshaw.itch.io/seven-seats'
 			}
 		]
+	},
+	{
+		id: 12,
+		slug: 'tempo',
+		name: 'Tempo',
+		categories: ['Software'],
+		year: 2026,
+		scope: 'Personal Project',
+		tagline: 'A developer-oriented productivity app with Git, Diversion, and AI integration',
+		visibility: 'public',
+		platforms: [windows],
+		image: tempoThumbnail,
+		imageVerticalAlign: 'middle',
+		images: [
+			'/project-pics/Tempo1.png',
+			'/project-pics/Tempo2.png'
+		],
+		video: '',
+		gameEngine: { name: 'Antigravity', icon: antigravity },
+		detailLines: [
+			'**Role:** Solo Developer',
+			'**Duration:** 2026 - Present',
+			'**Team:** Just me'
+		],
+		supportingIcons: [diversion, githubIcon, antigravity],
+		content: {
+			introductionTitle: 'Project Introduction',
+			introduction:
+				'An app for developers that integrates Git, Diversion, and AI to streamline development workflows.',
+			summaryTitle: 'Project Summary',
+			summaryPoints: `
+				- **Directed development** of an entirely LLM-implemented productivity app built to reduce context-switching overwhelm through a local-first "Where You Left Off" brief, focused task management, and Git and Diversion integration.
+				- **Wrote** milestone-driven implementation specs and guardrails to guide agents across a Python/FastAPI, SQLite, React/TypeScript, and pywebview stack.
+				- **Designed and experimented** with a 4-role agent workflow (Primary Programmer, QA Tester, Accessibility Expert, and Cleanup Programmer), defining explicit responsibilities and handoff formats.
+				- **Configured** frontend, React, and accessibility skills (skills-lock.json) along with custom UX and anti-clutter rules to improve agent output quality.
+			`
+		},
+		actions: [
+			{
+				label: 'GitHub',
+				href: 'https://github.com/TheOneAndOlee/Tempo'
+			}
+		]
+
 	}
 ];
 
+/** @type {import('$lib/types').Project[]} */
 export const projects = projectList.map((project) => ({
 	...project,
+	categories: /** @type {import('$lib/types').ProjectCategory[]} */ (project.categories ?? []),
+	visibility: /** @type {import('$lib/types').ProjectVisibility} */ (
+		project.visibility ?? 'public'
+	),
+	imageVerticalAlign: /** @type {import('$lib/types').ImageVerticalAlign | undefined} */ (
+		project.imageVerticalAlign
+	),
+	detailImageOrientation: /** @type {import('$lib/types').DetailImageOrientation | undefined} */ (
+		project.detailImageOrientation
+	),
 	darkModeInvertedIcons: darkModeInvertedProjectDescriptionIcons,
+	actions: /** @type {import('$lib/types').ProjectAction[]} */ (
+		(project.actions ?? []).filter((action) => 'label' in action && Boolean(action.label))
+	),
 	content: project.content
 		? {
 				...project.content,
@@ -445,3 +565,5 @@ export const projects = projectList.map((project) => ({
 		: project.content,
 	link: `/projects/${project.slug}`
 }));
+
+export const publicProjects = projects.filter((project) => project.visibility !== 'pending');
